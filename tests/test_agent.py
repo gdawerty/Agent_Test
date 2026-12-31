@@ -265,7 +265,7 @@ class AgentTests(unittest.TestCase):
             mini_model_kwargs("openai"),
             {"reasoning_effort": "none", "temperature": 0},
         )
-        self.assertEqual(mini_model_kwargs("gemini"), {"temperature": 0})
+        self.assertEqual(mini_model_kwargs("gemini"), {})
         repository = Path("/tmp/example-repository").resolve()
         docker_args = mini_docker_run_args(repository)
         self.assertIn("none", docker_args)

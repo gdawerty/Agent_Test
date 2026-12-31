@@ -1093,11 +1093,12 @@ def mini_model_kwargs(provider: str) -> dict[str, Any]:
 
     OpenAI reasoning models reject ``temperature=0`` while reasoning is
     enabled.  Disable reasoning explicitly so Luna can run as a low-cost,
-    deterministic implementation model.  Gemini keeps the existing setting.
+    deterministic implementation model. Gemini uses model defaults because
+    Gemini models such as Flash Lite may reject an explicit temperature.
     """
     if provider == "openai":
         return {"reasoning_effort": "none", "temperature": 0}
-    return {"temperature": 0}
+    return {}
 
 
 def mini_docker_run_args(root: Path) -> list[str]:

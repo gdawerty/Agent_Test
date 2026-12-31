@@ -17,6 +17,7 @@ from agent import (
     RepoWorkspace,
     RunBudget,
     _prepare_mini_sandbox,
+    _rate_limit_delay,
     _mini_snapshot,
     _sync_mini_sandbox,
     _fallback_change_summary,
@@ -81,6 +82,10 @@ class ScriptedModel:
 
 
 class AgentTests(unittest.TestCase):
+    def test_rate_limit_delay_parses_milliseconds_and_seconds(self):
+        self.assertEqual(_rate_limit_delay(Exception("429 rate limit; retry in 500ms")), 1.5)
+        self.assertEqual(_rate_limit_delay(Exception("429 rate limit; retry in 2s")), 3.0)
+
     def test_run_budget_is_shared_and_bounded(self):
         budget = RunBudget(2)
         budget.consume(phase="localization")

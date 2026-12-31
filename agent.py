@@ -352,9 +352,10 @@ def _rate_limit_delay(error: Exception) -> float | None:
     if "429" not in message and "rate" not in message.lower():
         return None
 
-    match = re.search(r"retry in\s+([0-9]+(?:\.[0-9]+)?)s", message, re.IGNORECASE)
+    match = re.search(r"retry in\s+([0-9]+(?:\.[0-9]+)?)(ms|s)\b", message, re.IGNORECASE)
     if match:
-        return min(float(match.group(1)) + 1.0, 120.0)
+        delay = float(match.group(1)) / (1000.0 if match.group(2).lower() == "ms" else 1.0)
+        return min(delay + 1.0, 120.0)
     if "perminute" in message.lower() or "per minute" in message.lower():
         return 60.0
     return None

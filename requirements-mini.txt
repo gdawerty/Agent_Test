@@ -1,5 +1,5 @@
 # Optional experimental engine. Keep this separate so the default Gemini tool
 # loop and CI do not install mini-SWE-agent or its larger dependency tree.
-mini-swe-agent==2.4.6
+mini-swe-agent==3.1.0
 # Match the LiteLLM version used by successful run #34.
 litellm==1.104.0
